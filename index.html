@@ -1,0 +1,52 @@
+Cisco IOS Command Cheat Sheet
+
+[IOS] [Interfaces] [VLAN] [Trunks] [Routing] [DHCP] [Security]
+
+--------------------------------------------------
+
+1. IOS & Navigation
+   enable
+   configure terminal
+   exit
+   end
+   do show ...
+   copy run start
+
+2. Interfaces
+   interface f0/1
+   interface range f0/1-10
+   no shutdown
+   ip address ...
+
+3. VLANs
+   vlan 10
+   name Management
+   switchport mode access
+   switchport access vlan 10
+   interface vlan 10
+
+4. Trunks
+   switchport mode trunk
+   switchport trunk native vlan 1000
+   switchport trunk allowed vlan 10,20,30,1000
+
+5. Routing
+   ip routing
+   show ip route
+   ip route ...
+
+6. DHCP
+   ...
+
+7. EtherChannel
+   ...
+
+8. Security
+   ...
+
+9. Verification / Troubleshooting
+   show ip interface brief
+   show vlan brief
+   show interfaces trunk
+   show mac address-table
+   show spanning-tree
