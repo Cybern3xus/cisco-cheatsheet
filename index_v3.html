@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cisco IOS Command Cheat Sheet</title>
+<style>
+    :root {
+      --blue: #0b4f7a;
+      --blue-dark: #073957;
+      --blue-light: #eaf4fb;
+      --border: #cbd5e1;
+      --bg: #f5f7fa;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --code: #eef2f6;
+      --warning: #fff8e1;
+      --warning-border: #d4a72c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--blue-dark);
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 5px;
+      font-size: 2rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #d8e8f3;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--blue);
+      padding: 9px 15px;
+      text-align: center;
+      box-shadow: 0 2px 6px #0002;
+    }
+
+    nav a {
+      display: inline-block;
+      margin: 3px 7px;
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 25px auto;
+      padding: 0 20px 60px;
+    }
+
+    section {
+      background: var(--white);
+      border-radius: 8px;
+      margin-bottom: 25px;
+      padding: 22px;
+      box-shadow: 0 2px 7px #00000012;
+      scroll-margin-top: 70px;
+    }
+
+    h2 {
+      color: var(--blue);
+      border-bottom: 2px solid var(--blue);
+      padding-bottom: 7px;
+      margin-top: 0;
+    }
+
+    h3 {
+      color: var(--blue-dark);
+      margin-top: 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+    }
+
+    th {
+      background: var(--blue-dark);
+      color: white;
+      text-align: left;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    td:first-child {
+      width: 45%;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: var(--code);
+      color: #13293d;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    td code {
+      white-space: normal;
+    }
+
+    pre {
+      overflow-x: auto;
+      background: #192734;
+      color: #e8f1f5;
+      padding: 15px;
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    .note {
+      background: var(--warning);
+      border-left: 4px solid var(--warning-border);
+      padding: 12px 15px;
+      margin: 15px 0;
+    }
+
+    .tip {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      padding: 12px 15px;
+      margin: 15px 0;
+    }
+
+    .mini-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+
+    .mini-nav a {
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      padding: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .mini-nav a:hover {
+      background: #d5eaf7;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+    }
+
+    @media (max-width: 700px) {
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      td:first-child {
+        width: 100%;
+        background: var(--blue-light) !important;
+        font-weight: bold;
+      }
+
+      td {
+        border-bottom: 0;
+      }
+
+      tr {
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 10px;
+      }
+    }
+
+    @media print {
+      nav {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      section {
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+<h1>Cisco IOS Command Cheat Sheet</h1>
+<p>Compact overzicht voor Cisco IOS configuratie en troubleshooting</p>
+</header>
+<nav>
+<a href="#navigation">IOS</a>
+<a href="#interfaces">Interfaces</a>
+<a href="#vlan">VLAN</a>
+<a href="#trunk">Trunks</a>
+<a href="#routing">Routing</a>
+<a href="#ssh">SSH</a>
+<a href="#etherchannel">EtherChannel</a>
+<a href="#stp">STP</a>
+<a href="#dhcp">DHCP</a>
+<a href="#security">Security</a>
+<a href="#show">SHOW</a>
+<a href="#ospf">OSPF</a><a href="#hsrp">HSRP</a><a href="#cidr">CIDR</a><a href="#examquick">IPv4 Quick</a></nav>
+<main>
+<section id="index">
+<h2>Inhoud</h2>
+<div class="tip">
+<strong>Examentip:</strong> gebruik <code>Ctrl+F</code> om snel op een commando of onderwerp te zoeken, bijvoorbeeld
+    <code>native vlan</code>, <code>dhcp</code>, <code>etherchannel</code> of <code>show ip route</code>.
+  </div>
+<div class="mini-nav">
+<a href="#navigation">1. Navigatie</a>
+<a href="#basic">2. Basisconfiguratie</a>
+<a href="#interfaces">3. Interfaces</a>
+<a href="#vlan">4. VLANs</a>
+<a href="#trunk">5. Trunks</a>
+<a href="#routing">6. Routing</a>
+<a href="#static">7. Static Routes</a>
+<a href="#arp">8. ARP &amp; MAC</a>
+<a href="#ssh">9. SSH</a>
+<a href="#etherchannel">10. EtherChannel</a>
+<a href="#stp">11. Spanning Tree</a>
+<a href="#dhcp">12. DHCP</a>
+<a href="#security">13. Port Security</a>
+<a href="#ipv6">14. IPv6</a>
+<a href="#roas">15. Router-on-a-Stick</a>
+<a href="#show">16. Troubleshooting</a>
+<a href="#workflow">17. Configuratievolgorde</a><a href="#ospf">18. OSPF</a><a href="#hsrp">19. HSRP</a><a href="#cidr">20. CIDR / Subnetting</a><a href="#examquick">21. IPv4 Exam Quick Reference</a></div>
+</section>
+<section id="navigation">
+<h2>1. IOS Navigatie</h2>
+<table>
+<thead>
+<tr><th>Commando</th><th>Werking</th></tr>
+</thead>
+<tbody>
+<tr><td><code>enable</code></td><td>User EXEC &gt; naar Privileged EXEC #.</td></tr>
+<tr><td><code>configure terminal</code></td><td>Open Global Configuration Mode.</td></tr>
+<tr><td><code>conf t</code></td><td>Verkorte versie van configure terminal.</td></tr>
+<tr><td><code>exit</code></td><td>Eén configuratieniveau terug.</td></tr>
+<tr><td><code>end</code></td><td>Terug naar Privileged EXEC.</td></tr>
+<tr><td><code>Ctrl+Z</code></td><td>Zelfde doel als end.</td></tr>
+<tr><td><code>do show ...</code></td><td>Voer vanuit configuration mode een EXEC-commando uit.</td></tr>
+<tr><td><code>?</code></td><td>Context-sensitive help. Toont wat op die positie mogelijk is.</td></tr>
+<tr><td><code>no &lt;command&gt;</code></td><td>Verwijdert of deactiveert een instelling.</td></tr>
+<tr><td><code>Ctrl+Shift+6</code></td><td>Breekt onder andere DNS lookup, ping of traceroute af.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="basic">
+<h2>2. Basisconfiguratie</h2>
+<table>
+<thead><tr><th>Commando</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>hostname S1</code></td><td>Verander hostname naar S1.</td></tr>
+<tr><td><code>no ip domain-lookup</code></td><td>Voorkomt DNS lookup bij verkeerd getypte commando's.</td></tr>
+<tr><td><code>enable secret PASSWORD</code></td><td>Configureert privileged EXEC-wachtwoord.</td></tr>
+<tr><td><code>service password-encryption</code></td><td>Versluiert plaintext wachtwoorden in de configuratie.</td></tr>
+<tr><td><code>banner motd #MESSAGE#</code></td><td>Configureert een MOTD-banner.</td></tr>
+<tr><td><code>copy running-config startup-config</code></td><td>Slaat actieve configuratie op.</td></tr>
+<tr><td><code>copy run start</code></td><td>Verkorte versie.</td></tr>
+<tr><td><code>write</code></td><td>Oudere/verkorte manier om configuratie op te slaan.</td></tr>
+<tr><td><code>erase startup-config</code></td><td>Verwijdert opgeslagen configuratie.</td></tr>
+<tr><td><code>reload</code></td><td>Herstart apparaat.</td></tr>
+</tbody>
+</table>
+<div class="note">
+    Gebruik <strong>enable secret</strong> in plaats van het oudere <code>enable password</code>.
+  </div>
+</section>
+<section id="interfaces">
+<h2>3. Interfaces</h2>
+<table>
+<thead><tr><th>Commando</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>interface fastethernet 0/1</code></td><td>Open configuratie van F0/1.</td></tr>
+<tr><td><code>int f0/1</code></td><td>Verkorte versie.</td></tr>
+<tr><td><code>interface range f0/2-24</code></td><td>Selecteer meerdere interfaces.</td></tr>
+<tr><td><code>description Link to LAN</code></td><td>Geeft interface een beschrijving.</td></tr>
+<tr><td><code>ip address 192.168.1.1 255.255.255.0</code></td><td>Configureert IPv4-adres.</td></tr>
+<tr><td><code>shutdown</code></td><td>Schakelt interface administratief uit.</td></tr>
+<tr><td><code>no shutdown</code></td><td>Schakelt interface administratief in.</td></tr>
+<tr><td><code>default interface f0/1</code></td><td>Zet interface terug naar standaardconfiguratie.</td></tr>
+<tr><td><code>duplex auto</code></td><td>Automatische duplex-selectie.</td></tr>
+<tr><td><code>speed auto</code></td><td>Automatische snelheidselectie.</td></tr>
+<tr><td><code>mdix auto</code></td><td>Automatische kabeldetectie indien ondersteund.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="vlan">
+<h2>4. VLANs</h2>
+<h3>VLAN aanmaken</h3>
+<pre><code>configure terminal
+vlan 10
+name Management
+exit</code></pre>
+<h3>Access-poort configureren</h3>
+<pre><code>interface f0/6
+switchport mode access
+switchport access vlan 20</code></pre>
+<h3>Meerdere poorten</h3>
+<pre><code>interface range f0/2-5
+switchport mode access
+switchport access vlan 999</code></pre>
+<h3>SVI / VLAN-interface IP-adres</h3>
+<pre><code>interface vlan 10
+ip address 192.168.10.11 255.255.255.0
+no shutdown</code></pre>
+<table>
+<thead><tr><th>Commando</th><th>Betekenis</th></tr></thead>
+<tbody>
+<tr><td><code>vlan 10</code></td><td>Maak VLAN 10.</td></tr>
+<tr><td><code>name Management</code></td><td>Geef VLAN een naam.</td></tr>
+<tr><td><code>switchport mode access</code></td><td>Forceer poort als access-poort.</td></tr>
+<tr><td><code>switchport access vlan 10</code></td><td>Zet fysieke poort in VLAN 10.</td></tr>
+<tr><td><code>interface vlan 10</code></td><td>Configureer logische SVI van VLAN 10.</td></tr>
+<tr><td><code>no vlan 10</code></td><td>Verwijder VLAN 10.</td></tr>
+<tr><td><code>delete flash:vlan.dat</code></td><td>Verwijder volledige VLAN-database.</td></tr>
+</tbody>
+</table>
+<div class="tip">
+<strong>Onthouden:</strong><br/>
+<code>vlan 10</code> = VLAN maken<br/>
+<code>switchport access vlan 10</code> = fysieke poort erin<br/>
+<code>interface vlan 10</code> = logische switchinterface
+  </div>
+</section>
+<section id="trunk">
+<h2>5. Trunks</h2>
+<pre><code>interface f0/1
+switchport mode trunk
+switchport trunk native vlan 1000
+switchport trunk allowed vlan 10,20,30,1000</code></pre>
+<table>
+<thead><tr><th>Commando</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>switchport mode trunk</code></td><td>Forceer trunking.</td></tr>
+<tr><td><code>switchport trunk native vlan 1000</code></td><td>Gebruik VLAN 1000 als native VLAN.</td></tr>
+<tr><td><code>switchport trunk allowed vlan 10,20,30,1000</code></td><td>Sta alleen deze VLANs toe.</td></tr>
+<tr><td><code>switchport trunk allowed vlan add 40</code></td><td>Voeg VLAN 40 toe aan de huidige lijst.</td></tr>
+<tr><td><code>switchport trunk allowed vlan remove 20</code></td><td>Verwijder VLAN 20 uit de allowed list.</td></tr>
+<tr><td><code>switchport nonegotiate</code></td><td>Schakel DTP-onderhandeling uit.</td></tr>
+<tr><td><code>show interfaces trunk</code></td><td>Controleer actieve trunks.</td></tr>
+</tbody>
+</table>
+<div class="note">
+    Native VLAN en trunkconfiguratie moeten aan beide uiteinden van de verbinding correct overeenkomen.
+  </div>
+</section>
+<section id="routing">
+<h2>6. Routing</h2>
+<table>
+<thead><tr><th>Commando</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>ip routing</code></td><td>Schakel IPv4-routing in op een Layer 3-switch.</td></tr>
+<tr><td><code>ipv6 unicast-routing</code></td><td>Schakel IPv6-routing in.</td></tr>
+<tr><td><code>ip default-gateway 192.168.10.1</code></td><td>Default gateway van Layer 2-switch.</td></tr>
+<tr><td><code>show ip route</code></td><td>Toon IPv4-routing table.</td></tr>
+<tr><td><code>show ipv6 route</code></td><td>Toon IPv6-routing table.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="static">
+<h2>7. Static Routes</h2>
+<h3>IPv4 static route</h3>
+<pre><code>ip route 192.168.2.0 255.255.255.0 192.168.1.2</code></pre>
+<p>Volgorde: <strong>destination network → subnet mask → next hop</strong>.</p>
+<h3>IPv4 Default Static Route</h3>
+<pre><code>ip route 0.0.0.0 0.0.0.0 192.168.1.1</code></pre>
+<h3>IPv6 Static Route</h3>
+<pre><code>ipv6 route 2001:db8:2::/64 2001:db8:1::2</code></pre>
+<h3>IPv6 Default Route</h3>
+<pre><code>ipv6 route ::/0 2001:db8:1::1</code></pre>
+</section>
+<section id="arp">
+<h2>8. ARP, MAC &amp; Neighbors</h2>
+<table>
+<thead><tr><th>Commando</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>show arp</code></td><td>Toon IPv4 ARP-table.</td></tr>
+<tr><td><code>arp -a</code></td><td>Windows: toon ARP-cache.</td></tr>
+<tr><td><code>show mac address-table</code></td><td>Toon geleerde MAC-adressen en switchpoorten.</td></tr>
+<tr><td><code>show ipv6 neighbors</code></td><td>Toon IPv6 Neighbor Discovery-entries.</td></tr>
+<tr><td><code>clear ipv6 neighbors</code></td><td>Verwijder dynamische IPv6 neighbor entries.</td></tr>
+<tr><td><code>show cdp neighbors</code></td><td>Toon direct verbonden Cisco-buren.</td></tr>
+<tr><td><code>show cdp neighbors detail</code></td><td>Uitgebreide CDP-informatie.</td></tr>
+<tr><td><code>no cdp run</code></td><td>Schakel CDP globaal uit.</td></tr>
+<tr><td><code>no cdp enable</code></td><td>Schakel CDP op één interface uit.</td></tr>
+</tbody>
+</table>
+<div class="tip">
+<strong>ARP:</strong> IPv4-adres ↔ MAC-adres<br/>
+<strong>MAC table:</strong> MAC-adres ↔ VLAN/switchpoort
+  </div>
+</section>
+<section id="ssh">
+<h2>9. SSH</h2>
+<pre><code>hostname S1
+ip domain-name example.local
+username admin secret PASSWORD
+crypto key generate rsa
+
+line vty 0 4
+login local
+transport input ssh</code></pre>
+<table>
+<thead><tr><th>Commando</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>line console 0</code></td><td>Configureer fysieke consolelijn.</td></tr>
+<tr><td><code>line vty 0 4</code></td><td>Configureer virtuele terminalregels.</td></tr>
+<tr><td><code>login local</code></td><td>Gebruik lokale gebruikersdatabase.</td></tr>
+<tr><td><code>transport input ssh</code></td><td>Accepteer SSH en geen Telnet.</td></tr>
+<tr><td><code>exec-timeout 5 0</code></td><td>Log sessie uit na 5 minuten inactiviteit.</td></tr>
+<tr><td><code>ssh -l admin 192.168.10.11</code></td><td>Start SSH-sessie als admin.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="etherchannel">
+<h2>10. EtherChannel</h2>
+<h3>LACP</h3>
+<pre><code>interface range f0/21-22
+shutdown
+channel-group 1 mode active
+no shutdown</code></pre>
+<h3>PAgP</h3>
+<pre><code>interface range f0/21-22
+shutdown
+channel-group 1 mode desirable
+no shutdown</code></pre>
+<table>
+<thead><tr><th>Mode</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>active</code></td><td>LACP actief.</td></tr>
+<tr><td><code>passive</code></td><td>LACP wacht op andere zijde.</td></tr>
+<tr><td><code>desirable</code></td><td>PAgP actief.</td></tr>
+<tr><td><code>auto</code></td><td>PAgP wacht op andere zijde.</td></tr>
+<tr><td><code>on</code></td><td>Statische EtherChannel zonder LACP/PAgP.</td></tr>
+</tbody>
+</table>
+<div class="tip">
+<strong>LACP:</strong> active + active ✓ | active + passive ✓ | passive + passive ✗<br/>
+<strong>PAgP:</strong> desirable + desirable ✓ | desirable + auto ✓ | auto + auto ✗
+  </div>
+<table>
+<thead><tr><th>Verification</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>show etherchannel summary</code></td><td>Overzicht EtherChannels en memberstatus.</td></tr>
+<tr><td><code>show interfaces port-channel 1</code></td><td>Status Port-Channel 1.</td></tr>
+<tr><td><code>interface port-channel 1</code></td><td>Configureer de logische EtherChannel-interface.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="stp">
+<h2>11. Spanning Tree</h2>
+<table>
+<thead><tr><th>Commando</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>show spanning-tree</code></td><td>Toon STP-status.</td></tr>
+<tr><td><code>show spanning-tree vlan 10</code></td><td>Toon STP voor VLAN 10.</td></tr>
+<tr><td><code>spanning-tree vlan 10 root primary</code></td><td>Maak switch voorkeurs-root voor VLAN 10.</td></tr>
+<tr><td><code>spanning-tree portfast</code></td><td>Activeer PortFast op host-facing access-poort.</td></tr>
+<tr><td><code>spanning-tree bpduguard enable</code></td><td>Activeer BPDU Guard op interface.</td></tr>
+<tr><td><code>show spanning-tree summary</code></td><td>STP-samenvatting.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="dhcp">
+<h2>12. DHCPv4</h2>
+<pre><code>ip dhcp excluded-address 192.168.10.1 192.168.10.9
+
+ip dhcp pool LAN10
+network 192.168.10.0 255.255.255.0
+default-router 192.168.10.1
+dns-server 192.168.11.5</code></pre>
+<h3>DHCP Relay</h3>
+<pre><code>interface g0/0
+ip helper-address 192.168.11.6</code></pre>
+<table>
+<thead><tr><th>Verification</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>show ip dhcp binding</code></td><td>Toon DHCP leases/bindings.</td></tr>
+<tr><td><code>show ip dhcp server statistics</code></td><td>Toon DHCP-serverstatistieken.</td></tr>
+<tr><td><code>show running-config | section dhcp</code></td><td>Toon DHCP-configuratie.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="security">
+<h2>13. Port Security</h2>
+<pre><code>interface f0/1
+switchport mode access
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown</code></pre>
+<table>
+<thead><tr><th>Commando / Mode</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>maximum 2</code></td><td>Maximaal twee secure MAC-adressen.</td></tr>
+<tr><td><code>mac-address sticky</code></td><td>Leer MAC-adressen dynamisch.</td></tr>
+<tr><td><code>protect</code></td><td>Drop ongeoorloofde frames.</td></tr>
+<tr><td><code>restrict</code></td><td>Drop frames en registreer overtredingen.</td></tr>
+<tr><td><code>shutdown</code></td><td>Zet poort error-disabled bij overtreding.</td></tr>
+<tr><td><code>show port-security interface f0/1</code></td><td>Controleer status en instellingen.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ipv6">
+<h2>14. IPv6</h2>
+<table>
+<thead><tr><th>Commando</th><th>Werking</th></tr></thead>
+<tbody>
+<tr><td><code>ipv6 unicast-routing</code></td><td>Schakel IPv6-routing in.</td></tr>
+<tr><td><code>ipv6 address 2001:db8:acad:1::1/64</code></td><td>Configureer global unicast-adres.</td></tr>
+<tr><td><code>ipv6 address fe80::1 link-local</code></td><td>Configureer handmatig link-local-adres.</td></tr>
+<tr><td><code>show ipv6 interface brief</code></td><td>Kort overzicht IPv6-interfaces.</td></tr>
+<tr><td><code>show ipv6 neighbors</code></td><td>Neighbor Discovery table.</td></tr>
+<tr><td><code>show ipv6 route</code></td><td>IPv6-routing table.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="roas">
+<h2>15. Router-on-a-Stick</h2>
+<h3>VLAN 10</h3>
+<pre><code>interface g0/0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0</code></pre>
+<h3>Native VLAN 1000</h3>
+<pre><code>interface g0/0/0.1000
+encapsulation dot1Q 1000 native
+ip address 192.168.100.1 255.255.255.0</code></pre>
+<div class="tip">
+    Router-on-a-Stick gebruikt voor iedere VLAN een <strong>subinterface</strong>.
+    Het IP-adres van die subinterface kan als default gateway voor de betreffende VLAN dienen.
+  </div>
+</section>
+<section id="show">
+<h2>16. Verification &amp; Troubleshooting</h2>
+<table>
+<thead><tr><th>Commando</th><th>Wat controleer je?</th></tr></thead>
+<tbody>
+<tr><td><code>show ip interface brief</code></td><td>IPv4-adressen en interface up/down-status.</td></tr>
+<tr><td><code>show ipv6 interface brief</code></td><td>IPv6-adressen en status.</td></tr>
+<tr><td><code>show interfaces</code></td><td>Uitgebreide interface-informatie.</td></tr>
+<tr><td><code>show interface status</code></td><td>Switchpoortstatus, VLAN, duplex en snelheid.</td></tr>
+<tr><td><code>show vlan brief</code></td><td>VLANs en access-poorten.</td></tr>
+<tr><td><code>show interfaces trunk</code></td><td>Trunkstatus, native VLAN en allowed VLANs.</td></tr>
+<tr><td><code>show interfaces f0/1 switchport</code></td><td>Layer 2-configuratie van één switchpoort.</td></tr>
+<tr><td><code>show mac address-table</code></td><td>MAC-adressen en switchpoorten.</td></tr>
+<tr><td><code>show arp</code></td><td>IPv4 ARP-table.</td></tr>
+<tr><td><code>show ip route</code></td><td>IPv4-routing table.</td></tr>
+<tr><td><code>show ipv6 route</code></td><td>IPv6-routing table.</td></tr>
+<tr><td><code>show spanning-tree</code></td><td>Spanning Tree-status.</td></tr>
+<tr><td><code>show etherchannel summary</code></td><td>EtherChannel-status.</td></tr>
+<tr><td><code>show running-config</code></td><td>Actieve configuratie.</td></tr>
+<tr><td><code>show startup-config</code></td><td>Opgeslagen configuratie.</td></tr>
+<tr><td><code>show version</code></td><td>IOS-versie, uptime en hardwareinformatie.</td></tr>
+<tr><td><code>ping 192.168.1.1</code></td><td>Test IP-bereikbaarheid.</td></tr>
+<tr><td><code>traceroute 192.168.1.1</code></td><td>Bekijk Layer 3-pad naar bestemming.</td></tr>
+<tr><td><code>undebug all</code></td><td>Schakel actieve debugs uit.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="workflow">
+<h2>17. Snelle configuratievolgorde switch</h2>
+<ol>
+<li><code>enable</code></li>
+<li><code>configure terminal</code></li>
+<li>Hostname configureren</li>
+<li>Basisbeveiliging configureren</li>
+<li>VLANs maken</li>
+<li>Access-poorten aan VLANs koppelen</li>
+<li>Trunks configureren</li>
+<li>SVI / management-IP configureren</li>
+<li>Default gateway configureren indien nodig</li>
+<li>SSH configureren indien nodig</li>
+<li>Configuratie controleren met <code>show</code></li>
+<li>Connectiviteit controleren met <code>ping</code></li>
+<li><code>copy running-config startup-config</code></li>
+</ol>
+<h3>VLAN ezelsbrug</h3>
+<pre><code>vlan 10
+! VLAN maken
+
+interface f0/1
+switchport mode access
+switchport access vlan 10
+! Fysieke poort in VLAN
+
+interface vlan 10
+ip address 192.168.10.11 255.255.255.0
+no shutdown
+! Switch SVI / management-interface
+
+interface f0/24
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30
+! VLANs tussen switches transporteren
+
+show vlan brief
+show interfaces trunk
+show ip interface brief
+! Controleren
+
+copy run start
+! Opslaan</code></pre>
+</section>
+<section id="ospf"><h2>18. OSPFv2 – Dynamic Routing</h2><pre><code>router ospf 10
+router-id 1.1.1.1
+network 192.168.10.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0</code></pre><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody><tr><td><code>router ospf 10</code></td><td>Start OSPF-proces 10. Het process-ID is lokaal significant.</td></tr><tr><td><code>router-id 1.1.1.1</code></td><td>Stel een unieke Router ID in.</td></tr><tr><td><code>network 192.168.10.0 0.0.0.255 area 0</code></td><td>Activeer OSPF op overeenkomende interfaces in area 0.</td></tr><tr><td><code>passive-interface g0/0</code></td><td>Adverteer netwerk zonder OSPF Hellos via deze interface.</td></tr><tr><td><code>default-information originate</code></td><td>Adverteer een aanwezige default route via OSPF.</td></tr><tr><td><code>show ip ospf neighbor</code></td><td>Controleer OSPF-neighbors en adjacency.</td></tr><tr><td><code>show ip ospf interface brief</code></td><td>Toon OSPF-interfaces, process en area.</td></tr><tr><td><code>show ip route ospf</code></td><td>Toon alleen via OSPF geleerde routes.</td></tr><tr><td><code>show ip protocols</code></td><td>Overzicht van actieve routingprotocollen.</td></tr></tbody></table><div class="tip"><strong>Wildcard:</strong> /24 = <code>0.0.0.255</code>, /30 = <code>0.0.0.3</code>.</div></section><section id="hsrp"><h2>19. HSRP – First Hop Redundancy</h2><pre><code>interface g0/0
+standby 1 ip 192.168.10.1
+standby 1 priority 110
+standby 1 preempt
+standby 1 track g0/1 20</code></pre><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody><tr><td><code>standby 1 ip 192.168.10.1</code></td><td>Configureer het virtuele gateway-IP van HSRP group 1.</td></tr><tr><td><code>standby 1 priority 110</code></td><td>Hogere priority heeft voorkeur als Active Router. Standaard is 100.</td></tr><tr><td><code>standby 1 preempt</code></td><td>Laat een router met hogere priority de Active-rol overnemen.</td></tr><tr><td><code>standby 1 track g0/1 20</code></td><td>Verlaag priority met 20 als G0/1 uitvalt.</td></tr><tr><td><code>show standby brief</code></td><td>Kort overzicht van state, Active, Standby en virtual IP.</td></tr><tr><td><code>show standby</code></td><td>Uitgebreide HSRP-status.</td></tr></tbody></table></section><section id="cidr"><h2>20. CIDR / Subnetting</h2><p>Volledig IPv4-overzicht van <code>/16</code> t/m <code>/32</code>. De kolom <strong>Block size</strong> is het totale aantal adressen in het subnet.</p><table><thead><tr><th>CIDR</th><th>Subnetmask</th><th>Block size</th><th>Wildcard</th><th>Usable hosts</th></tr></thead><tbody><tr><td><code>/16</code></td><td>255.255.0.0</td><td>65.536</td><td>0.0.255.255</td><td>65.534</td></tr><tr><td><code>/17</code></td><td>255.255.128.0</td><td>32.768</td><td>0.0.127.255</td><td>32.766</td></tr><tr><td><code>/18</code></td><td>255.255.192.0</td><td>16.384</td><td>0.0.63.255</td><td>16.382</td></tr><tr><td><code>/19</code></td><td>255.255.224.0</td><td>8.192</td><td>0.0.31.255</td><td>8.190</td></tr><tr><td><code>/20</code></td><td>255.255.240.0</td><td>4.096</td><td>0.0.15.255</td><td>4.094</td></tr><tr><td><code>/21</code></td><td>255.255.248.0</td><td>2.048</td><td>0.0.7.255</td><td>2.046</td></tr><tr><td><code>/22</code></td><td>255.255.252.0</td><td>1.024</td><td>0.0.3.255</td><td>1.022</td></tr><tr><td><code>/23</code></td><td>255.255.254.0</td><td>512</td><td>0.0.1.255</td><td>510</td></tr><tr><td><code>/24</code></td><td>255.255.255.0</td><td>256</td><td>0.0.0.255</td><td>254</td></tr><tr><td><code>/25</code></td><td>255.255.255.128</td><td>128</td><td>0.0.0.127</td><td>126</td></tr><tr><td><code>/26</code></td><td>255.255.255.192</td><td>64</td><td>0.0.0.63</td><td>62</td></tr><tr><td><code>/27</code></td><td>255.255.255.224</td><td>32</td><td>0.0.0.31</td><td>30</td></tr><tr><td><code>/28</code></td><td>255.255.255.240</td><td>16</td><td>0.0.0.15</td><td>14</td></tr><tr><td><code>/29</code></td><td>255.255.255.248</td><td>8</td><td>0.0.0.7</td><td>6</td></tr><tr><td><code>/30</code></td><td>255.255.255.252</td><td>4</td><td>0.0.0.3</td><td>2</td></tr><tr><td><code>/31</code></td><td>255.255.255.254</td><td>2</td><td>0.0.0.1</td><td>2*</td></tr><tr><td><code>/32</code></td><td>255.255.255.255</td><td>1</td><td>0.0.0.0</td><td>1*</td></tr></tbody></table><div class="note"><strong>Speciale gevallen:</strong> <code>/31</code> kan op point-to-point IPv4-links beide adressen als endpoints gebruiken. <code>/32</code> representeert één individueel IPv4-adres, bijvoorbeeld een loopback of hostroute.</div><div class="tip"><strong>Snel onthouden:</strong> /24=254, /25=126, /26=62, /27=30, /28=14, /29=6, /30=2 usable hosts.</div><h3>Voorbeeld /26</h3><p>Voor <code>192.168.10.77/26</code> is de block size 64 in het laatste octet. De subnetten beginnen op .0, .64, .128 en .192. Daardoor is het netwerk <code>192.168.10.64</code>, first host <code>192.168.10.65</code>, last host <code>192.168.10.126</code>, broadcast <code>192.168.10.127</code>, subnetmask <code>255.255.255.192</code> en wildcard <code>0.0.0.63</code>.</p></section><section id="examquick"><h2>21. CCNA 1 &amp; 2 IPv4 Exam Quick Reference</h2><h3>Routecodes en Administrative Distance</h3><table><thead><tr><th>Code</th><th>Betekenis</th><th>AD</th></tr></thead><tbody><tr><td><code>C</code></td><td>Connected</td><td>0</td></tr><tr><td><code>L</code></td><td>Local /32</td><td>0</td></tr><tr><td><code>S</code> / <code>S*</code></td><td>Static / candidate default</td><td>1</td></tr><tr><td><code>O</code> / <code>O IA</code></td><td>OSPF intra-area / inter-area</td><td>110</td></tr></tbody></table><div class="tip"><strong>Routekeuze:</strong> longest prefix match → bij hetzelfde prefix laagste AD → daarna metric.</div><h3>Welke opdracht heb ik nodig?</h3><table><thead><tr><th>Vraag</th><th>Commando</th></tr></thead><tbody><tr><td>Interfaces/IP-status?</td><td><code>show ip interface brief</code></td></tr><tr><td>Poorten per VLAN?</td><td><code>show vlan brief</code></td></tr><tr><td>Access of trunk?</td><td><code>show interfaces f0/1 switchport</code></td></tr><tr><td>Actieve trunks?</td><td><code>show interfaces trunk</code></td></tr><tr><td>MAC per poort?</td><td><code>show mac address-table</code></td></tr><tr><td>Routing table?</td><td><code>show ip route</code></td></tr><tr><td>OSPF-neighbors?</td><td><code>show ip ospf neighbor</code></td></tr><tr><td>EtherChannel?</td><td><code>show etherchannel summary</code></td></tr><tr><td>STP root?</td><td><code>show spanning-tree vlan 10</code></td></tr><tr><td>HSRP Active?</td><td><code>show standby brief</code></td></tr><tr><td>DHCP leases?</td><td><code>show ip dhcp binding</code></td></tr></tbody></table><h3>Troubleshootingvolgorde</h3><div class="tip"><strong>Switch:</strong> <code>show interfaces status</code> → <code>show vlan brief</code> → <code>show interfaces switchport</code> → <code>show interfaces trunk</code> → <code>show mac address-table</code> → <code>show spanning-tree</code>.</div><div class="tip"><strong>Router:</strong> <code>show ip interface brief</code> → <code>show ip route</code> → <code>show arp</code> → ping directe buur → ping remote host → <code>traceroute</code>.</div><h3>DTP</h3><p><code>dynamic auto + dynamic auto</code> = geen trunk. <code>dynamic desirable + dynamic auto</code> = trunk. <code>trunk + dynamic auto</code> = trunk.</p><h3>STP</h3><ul><li>Laagste Bridge ID wordt root: eerst priority, daarna MAC-adres.</li><li>Standaardpriority is doorgaans 32768; stappen van 4096.</li><li><code>spanning-tree vlan 10 root primary</code> maakt de switch voorkeurs-root.</li></ul><h3>DHCP DORA &amp; ARP</h3><p><strong>DORA:</strong> Discover → Offer → Request → ACK. UDP 67 server, UDP 68 client.</p><p><strong>ARP:</strong> zelfde subnet = MAC van destination host. Ander subnet = MAC van default gateway.</p><h3>Inter-VLAN checklist</h3><ol><li>VLAN bestaat en access-poort zit goed.</li><li>Trunk vervoert VLAN.</li><li>Dot1Q-subinterface/SVI heeft juiste VLAN-ID en gateway-IP.</li><li>Host heeft correct IP, mask en gateway.</li><li>Ping eerst eigen gateway, daarna remote gateway en host.</li></ol><h3>Handige filters</h3><table><tbody><tr><td><code>show run | section interface</code></td><td>Interface-secties.</td></tr><tr><td><code>show run | include ip route</code></td><td>Static-route regels.</td></tr><tr><td><code>show run | begin router ospf</code></td><td>Vanaf OSPF-configuratie.</td></tr><tr><td><code>show ... | exclude EXPRESSION</code></td><td>Verberg matches.</td></tr></tbody></table></section></main>
+<footer>
+  Cisco IOS Command Cheat Sheet
+</footer>
+</body>
+</html>
