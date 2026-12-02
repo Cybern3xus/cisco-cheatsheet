@@ -245,7 +245,7 @@
 <nav>
 <a href="#navigation">IOS</a>
 <a href="#interfaces">Interfaces</a>
-<a href="#vlan">VLAN</a>
+<a href="#vlan">VLAN</a><a href="#voice-vlan">Voice VLAN</a>
 <a href="#trunk">Trunks</a>
 <a href="#routing">Routing</a>
 <a href="#ssh">SSH</a>
@@ -266,7 +266,7 @@
 <a href="#navigation">1. Navigatie</a>
 <a href="#basic">2. Basisconfiguratie</a>
 <a href="#interfaces">3. Interfaces</a>
-<a href="#vlan">4. VLANs</a>
+<a href="#vlan">4. VLANs</a><a href="#voice-vlan">4B. Voice VLAN &amp; QoS</a>
 <a href="#trunk">5. Trunks</a>
 <a href="#routing">6. Routing</a>
 <a href="#static">7. Static Routes</a>
@@ -321,7 +321,17 @@
 <div class="note">
     Gebruik <strong>enable secret</strong> in plaats van het oudere <code>enable password</code>.
   </div>
-</section>
+<div><h3>CLI &amp; basis-hardening</h3><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody>
+<tr><td><code>line console 0</code><br/><code>logging synchronous</code></td><td>Voorkomt dat logmeldingen het commando dat je typt visueel onderbreken.</td></tr>
+<tr><td><code>security passwords min-length 10</code></td><td>Stelt globaal een minimale wachtwoordlengte van 10 tekens in.</td></tr>
+<tr><td><code>login block-for 120 attempts 3 within 60</code></td><td>Blokkeert loginpogingen 120 seconden na 3 mislukte pogingen binnen 60 seconden.</td></tr>
+<tr><td><code>no ip http server</code></td><td>Schakelt de onbeveiligde IOS HTTP-server uit.</td></tr>
+<tr><td><code>show history</code></td><td>Toont de command history van de huidige sessie.</td></tr>
+<tr><td><code>terminal history size 50</code></td><td>Vergroot de command history voor de huidige terminalsessie.</td></tr>
+<tr><td><code>terminal length 0</code></td><td>Schakelt paginering/--More-- uit voor de huidige terminalsessie.</td></tr>
+<tr><td><code>terminal monitor</code></td><td>Toont loggingberichten tijdens een VTY/SSH-sessie.</td></tr>
+<tr><td><code>terminal no monitor</code></td><td>Stopt loggingberichten op de VTY/SSH-sessie.</td></tr>
+</tbody></table></div></section>
 <section id="interfaces">
 <h2>3. Interfaces</h2>
 <table>
@@ -340,7 +350,8 @@
 <tr><td><code>mdix auto</code></td><td>Automatische kabeldetectie indien ondersteund.</td></tr>
 </tbody>
 </table>
-</section>
+<div><h3>Loopback-interface</h3><pre><code>interface loopback 0
+ ip address 10.0.0.1 255.255.255.255</code></pre><div class="tip">Een loopback is een logische interface die niet afhankelijk is van een fysieke link. Handig als stabiel management-/router-ID-adres in labs en routing.</div></div></section>
 <section id="vlan">
 <h2>4. VLANs</h2>
 <h3>VLAN aanmaken</h3>
@@ -378,7 +389,22 @@ no shutdown</code></pre>
 <code>switchport access vlan 10</code> = fysieke poort erin<br/>
 <code>interface vlan 10</code> = logische switchinterface
   </div>
-</section>
+<div><h3>Extra VLAN-verificatie</h3><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody>
+<tr><td><code>show vlan summary</code></td><td>Compact overzicht van geconfigureerde VLANs.</td></tr>
+<tr><td><code>show vlan id 10</code></td><td>Toont details voor VLAN 10.</td></tr>
+<tr><td><code>show vlan name Management</code></td><td>Zoekt/toont een VLAN op naam.</td></tr>
+<tr><td><code>no switchport access vlan</code></td><td>Verwijdert de expliciete access-VLAN-toewijzing en zet de poort terug naar de standaard access-VLAN-instelling.</td></tr>
+</tbody></table></div></section><section id="voice-vlan"><h2>4B. Voice VLAN &amp; QoS</h2><h3>Data- en voice-VLAN op één access-poort</h3><pre><code>vlan 20
+ name DATA
+vlan 40
+ name VOICE
+
+interface f0/4
+ switchport mode access
+ switchport access vlan 20
+ switchport voice vlan 40
+ mls qos trust cos
+ spanning-tree portfast</code></pre><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody><tr><td><code>switchport access vlan 20</code></td><td>Data-VLAN voor de pc achter de telefoon.</td></tr><tr><td><code>switchport voice vlan 40</code></td><td>Voice-VLAN voor de IP-telefoon.</td></tr><tr><td><code>mls qos trust cos</code></td><td>Vertrouwt Layer 2 CoS-markeringen. Alleen gebruiken op een vertrouwde telefoonpoort.</td></tr><tr><td><code>mls qos trust device cisco-phone</code></td><td>Vertrouwt QoS alleen als via CDP een Cisco IP Phone wordt herkend, indien ondersteund.</td></tr><tr><td><code>spanning-tree portfast</code></td><td>Laat de host-facing poort sneller naar forwarding gaan.</td></tr><tr><td><code>show interfaces f0/4 switchport</code></td><td>Controleert data- en voice-VLAN.</td></tr><tr><td><code>show mls qos interface f0/4</code></td><td>Toont de QoS trust state, indien ondersteund.</td></tr><tr><td><code>show cdp neighbors detail</code></td><td>Controleert of de Cisco IP Phone via CDP wordt gezien.</td></tr></tbody></table><div class="note"><strong>Belangrijk:</strong> de pc gebruikt het access-VLAN; de IP-telefoon tagt spraakverkeer voor het voice-VLAN.</div></section>
 <section id="trunk">
 <h2>5. Trunks</h2>
 <pre><code>interface f0/1
@@ -397,7 +423,33 @@ switchport trunk allowed vlan 10,20,30,1000</code></pre>
 <tr><td><code>show interfaces trunk</code></td><td>Controleer actieve trunks.</td></tr>
 </tbody>
 </table>
-<div class="note">
+<div><h3>Dynamic Trunking Protocol (DTP)</h3>
+<pre><code>! SWC staat bijvoorbeeld op de standaard lab-mode dynamic auto
+! Configureer SWA actief om een trunk te onderhandelen:
+interface g0/2
+ switchport mode dynamic desirable</code></pre>
+<table><thead><tr><th>Zijde A</th><th>Zijde B</th><th>Resultaat</th><th>Uitleg</th></tr></thead><tbody>
+<tr><td><code>dynamic desirable</code></td><td><code>dynamic auto</code></td><td>✅ Trunk</td><td>Desirable onderhandelt actief; auto reageert.</td></tr>
+<tr><td><code>dynamic desirable</code></td><td><code>dynamic desirable</code></td><td>✅ Trunk</td><td>Beide zijden onderhandelen actief.</td></tr>
+<tr><td><code>dynamic auto</code></td><td><code>dynamic auto</code></td><td>❌ Geen trunk</td><td>Beide zijden wachten passief.</td></tr>
+<tr><td><code>trunk</code></td><td><code>dynamic auto</code></td><td>✅ Trunk</td><td>De statische trunkzijde initieert DTP, zolang nonegotiate niet is ingesteld.</td></tr>
+<tr><td><code>trunk</code></td><td><code>dynamic desirable</code></td><td>✅ Trunk</td><td>De trunk is geforceerd en de andere zijde wil trunking.</td></tr>
+<tr><td><code>trunk</code></td><td><code>trunk</code></td><td>✅ Trunk</td><td>Beide zijden zijn statisch als trunk ingesteld.</td></tr>
+<tr><td><code>access</code></td><td><code>dynamic desirable</code></td><td>❌ Geen trunk</td><td>De access-zijde forceert een access-link.</td></tr>
+<tr><td><code>access</code></td><td><code>dynamic auto</code></td><td>❌ Geen trunk</td><td>De access-zijde voorkomt trunking.</td></tr>
+</tbody></table>
+<h3>DTP-commando's</h3>
+<table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody>
+<tr><td><code>switchport mode dynamic desirable</code></td><td>Probeert actief met DTP een trunk te vormen.</td></tr>
+<tr><td><code>switchport mode dynamic auto</code></td><td>Wacht passief en vormt alleen een trunk als de andere zijde dit initieert.</td></tr>
+<tr><td><code>switchport mode trunk</code></td><td>Forceert de interface als trunk.</td></tr>
+<tr><td><code>switchport mode access</code></td><td>Forceert de interface als access-poort.</td></tr>
+<tr><td><code>switchport nonegotiate</code></td><td>Schakelt DTP-frames uit. Gebruik dit bij een handmatig geconfigureerde trunk wanneer de andere zijde niet via DTP hoeft te onderhandelen.</td></tr>
+<tr><td><code>show interfaces trunk</code></td><td>Controleert of de trunk operationeel is en toont native/allowed VLANs.</td></tr>
+<tr><td><code>show interfaces g0/2 switchport</code></td><td>Toont Administrative Mode, Operational Mode, access/native VLAN en negotiation-informatie.</td></tr>
+<tr><td><code>show dtp interface g0/2</code></td><td>Toont DTP-status voor G0/2, indien ondersteund op het platform/IOS.</td></tr>
+</tbody></table>
+<div class="tip"><strong>Ezelsbrug:</strong> <code>desirable</code> = actief willen onderhandelen; <code>auto</code> = passief wachten. Daarom vormt <code>desirable + auto</code> wel een trunk, maar <code>auto + auto</code> niet.</div></div><div class="note">
     Native VLAN en trunkconfiguratie moeten aan beide uiteinden van de verbinding correct overeenkomen.
   </div>
 </section>
@@ -425,7 +477,17 @@ switchport trunk allowed vlan 10,20,30,1000</code></pre>
 <pre><code>ipv6 route 2001:db8:2::/64 2001:db8:1::2</code></pre>
 <h3>IPv6 Default Route</h3>
 <pre><code>ipv6 route ::/0 2001:db8:1::1</code></pre>
-</section>
+<div><h3>Extra static-route varianten</h3><table><thead><tr><th>Commando</th><th>Gebruik</th></tr></thead><tbody>
+<tr><td><code>ip route 192.168.2.0 255.255.255.0 172.16.2.2</code></td><td>Static route via next-hop IPv4-adres.</td></tr>
+<tr><td><code>ip route 192.168.2.0 255.255.255.0 s0/1/0</code></td><td>Static route via exit interface; vooral passend bij point-to-point links.</td></tr>
+<tr><td><code>ip route 209.165.200.238 255.255.255.255 198.51.100.2</code></td><td>IPv4 host route (/32) naar één specifiek adres.</td></tr>
+<tr><td><code>ip route 192.168.30.0 255.255.255.0 10.0.0.2 200</code></td><td>Floating static route met Administrative Distance 200, bruikbaar als back-up.</td></tr>
+</tbody></table><h3>Static routing verifiëren</h3><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody>
+<tr><td><code>show ip route</code></td><td>Toont de volledige IPv4-routing table.</td></tr>
+<tr><td><code>show ip route static</code></td><td>Toont alleen geïnstalleerde static routes.</td></tr>
+<tr><td><code>show running-config | section ip route</code></td><td>Toont geconfigureerde IPv4 static-routecommando's.</td></tr>
+<tr><td><code>show ip route ospf</code></td><td>Toont alleen via OSPF geleerde routes, handig voor vergelijking met static routes.</td></tr>
+</tbody></table></div></section>
 <section id="arp">
 <h2>8. ARP, MAC &amp; Neighbors</h2>
 <table>
@@ -503,7 +565,11 @@ no shutdown</code></pre>
 <tr><td><code>interface port-channel 1</code></td><td>Configureer de logische EtherChannel-interface.</td></tr>
 </tbody>
 </table>
-</section>
+<div><h3>Extra EtherChannel troubleshooting</h3><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody>
+<tr><td><code>show etherchannel port-channel</code></td><td>Toont informatie over de Port-Channel-interface en bundel.</td></tr>
+<tr><td><code>show interfaces f0/21 etherchannel</code></td><td>Toont de rol/status van een fysieke member-interface binnen EtherChannel.</td></tr>
+<tr><td><code>show run | begin interface Port-channel</code></td><td>Toont configuratie vanaf de Port-Channel-sectie, handig bij mismatch troubleshooting.</td></tr>
+</tbody></table></div></section>
 <section id="stp">
 <h2>11. Spanning Tree</h2>
 <table>
@@ -517,27 +583,23 @@ no shutdown</code></pre>
 <tr><td><code>show spanning-tree summary</code></td><td>STP-samenvatting.</td></tr>
 </tbody>
 </table>
-</section>
-<section id="dhcp">
-<h2>12. DHCPv4</h2>
-<pre><code>ip dhcp excluded-address 192.168.10.1 192.168.10.9
+<div><h3>PortFast &amp; BPDU Guard – globale varianten</h3><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody>
+<tr><td><code>spanning-tree portfast default</code></td><td>Schakelt PortFast globaal in voor access-poorten.</td></tr>
+<tr><td><code>spanning-tree portfast bpduguard default</code></td><td>Schakelt BPDU Guard globaal in op PortFast-enabled poorten.</td></tr>
+<tr><td><code>show spanning-tree interface f0/1 detail</code></td><td>Toont gedetailleerde STP-informatie voor één interface.</td></tr>
+<tr><td><code>errdisable recovery cause bpduguard</code></td><td>Staat automatische recovery toe voor poorten die door BPDU Guard error-disabled zijn geraakt; gebruik alleen wanneer dit bewust gewenst is.</td></tr>
+</tbody></table></div></section>
+<section id="dhcp"><h2>12. DHCPv4</h2><h3>Volledige DHCP-serverconfiguratie</h3><pre><code>ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.10.254
 
-ip dhcp pool LAN10
-network 192.168.10.0 255.255.255.0
-default-router 192.168.10.1
-dns-server 192.168.11.5</code></pre>
-<h3>DHCP Relay</h3>
-<pre><code>interface g0/0
-ip helper-address 192.168.11.6</code></pre>
-<table>
-<thead><tr><th>Verification</th><th>Werking</th></tr></thead>
-<tbody>
-<tr><td><code>show ip dhcp binding</code></td><td>Toon DHCP leases/bindings.</td></tr>
-<tr><td><code>show ip dhcp server statistics</code></td><td>Toon DHCP-serverstatistieken.</td></tr>
-<tr><td><code>show running-config | section dhcp</code></td><td>Toon DHCP-configuratie.</td></tr>
-</tbody>
-</table>
-</section>
+ip dhcp pool LAN-POOL-1
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.11.5
+ domain-name example.com
+ lease 7
+end</code></pre><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody><tr><td><code>ip dhcp excluded-address 192.168.10.1 192.168.10.9</code></td><td>Sluit een bereik uit van DHCP-uitgifte.</td></tr><tr><td><code>ip dhcp excluded-address 192.168.10.254</code></td><td>Sluit één specifiek adres uit.</td></tr><tr><td><code>ip dhcp pool LAN-POOL-1</code></td><td>Maakt of opent de DHCP-pool.</td></tr><tr><td><code>network 192.168.10.0 255.255.255.0</code></td><td>Definieert het clientnetwerk van de pool.</td></tr><tr><td><code>default-router 192.168.10.1</code></td><td>Geeft de default gateway door aan clients.</td></tr><tr><td><code>dns-server 192.168.11.5</code></td><td>Geeft de DNS-server door aan clients.</td></tr><tr><td><code>domain-name example.com</code></td><td>Geeft de DNS-domeinnaam door.</td></tr><tr><td><code>lease 7</code></td><td>Stelt de leaseperiode in op zeven dagen.</td></tr><tr><td><code>service dhcp</code></td><td>Schakelt de IOS DHCP-server in; standaard staat deze service aan.</td></tr><tr><td><code>no service dhcp</code></td><td>Schakelt de IOS DHCP-server uit.</td></tr></tbody></table><h3>DHCP Relay / Helper Address</h3><pre><code>interface g0/0
+ ip helper-address 192.168.11.6</code></pre><div class="tip"><code>ip helper-address</code> wordt geplaatst op de routerinterface of SVI die de DHCP-broadcasts van clients ontvangt en als gateway voor het clientnetwerk fungeert.</div><h3>Verificatie en troubleshooting</h3><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody><tr><td><code>show ip dhcp binding</code></td><td>Toont uitgegeven IPv4-adressen en clientbindings.</td></tr><tr><td><code>show ip dhcp pool</code></td><td>Toont poolgebruik en beschikbare adressen.</td></tr><tr><td><code>show ip dhcp server statistics</code></td><td>Toont verzonden en ontvangen DHCP-berichten.</td></tr><tr><td><code>show running-config | section dhcp</code></td><td>Toont de DHCP-configuratie.</td></tr><tr><td><code>clear ip dhcp binding *</code></td><td>Verwijdert dynamische DHCP-bindings. Gebruik voorzichtig.</td></tr><tr><td><code>debug ip dhcp server events</code></td><td>Toont DHCP-servergebeurtenissen voor troubleshooting.</td></tr><tr><td><code>undebug all</code></td><td>Schakelt actieve debugging uit.</td></tr></tbody></table><div class="note"><strong>DORA:</strong> Discover → Offer → Request → ACK. DHCPv4 gebruikt UDP 67 op de server en UDP 68 op de client.</div></section>
 <section id="security">
 <h2>13. Port Security</h2>
 <pre><code>interface f0/1
@@ -557,7 +619,31 @@ switchport port-security violation shutdown</code></pre>
 <tr><td><code>show port-security interface f0/1</code></td><td>Controleer status en instellingen.</td></tr>
 </tbody>
 </table>
-</section>
+<div><h3>DHCP Snooping</h3><pre><code>ip dhcp snooping
+ip dhcp snooping vlan 10,20
+
+interface g0/1
+ ip dhcp snooping trust
+
+interface range f0/1-24
+ ip dhcp snooping limit rate 6</code></pre><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody>
+<tr><td><code>ip dhcp snooping</code></td><td>Schakelt DHCP Snooping globaal in.</td></tr>
+<tr><td><code>ip dhcp snooping vlan 10,20</code></td><td>Activeert DHCP Snooping voor VLAN 10 en 20.</td></tr>
+<tr><td><code>ip dhcp snooping trust</code></td><td>Markeert de geselecteerde uplink/serverpoort als trusted.</td></tr>
+<tr><td><code>ip dhcp snooping limit rate 6</code></td><td>Begrenst DHCP-berichten op een untrusted access-poort tot 6 per seconde.</td></tr>
+<tr><td><code>show ip dhcp snooping</code></td><td>Toont DHCP Snooping-status en trusted/untrusted instellingen.</td></tr>
+<tr><td><code>show ip dhcp snooping binding</code></td><td>Toont de DHCP Snooping binding database.</td></tr>
+</tbody></table>
+<h3>Dynamic ARP Inspection (DAI)</h3><pre><code>ip arp inspection vlan 10,20
+ip arp inspection validate src-mac dst-mac ip
+
+interface g0/1
+ ip arp inspection trust</code></pre><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody>
+<tr><td><code>ip arp inspection vlan 10,20</code></td><td>Schakelt DAI in voor de opgegeven VLANs.</td></tr>
+<tr><td><code>ip arp inspection validate src-mac dst-mac ip</code></td><td>Valideert source-MAC, destination-MAC en IP-velden; combineer gewenste validaties op één regel.</td></tr>
+<tr><td><code>ip arp inspection trust</code></td><td>Markeert een uplink/trusted interface als vertrouwd voor ARP.</td></tr>
+<tr><td><code>show ip arp inspection</code></td><td>Toont DAI-status en configuratie.</td></tr>
+</tbody></table><div class="note"><strong>Relatie:</strong> DAI kan de door DHCP Snooping opgebouwde binding database gebruiken om ARP-berichten te valideren. Uplinks naar legitieme infrastructuur worden doorgaans trusted gemaakt; access-poorten blijven standaard untrusted.</div></div></section>
 <section id="ipv6">
 <h2>14. IPv6</h2>
 <table>
