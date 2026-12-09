@@ -254,7 +254,8 @@
 <a href="#dhcp">DHCP</a>
 <a href="#security">Security</a>
 <a href="#show">SHOW</a>
-<a href="#ospf">OSPF</a><a href="#hsrp">HSRP</a><a href="#cidr">CIDR</a><a href="#examquick">IPv4 Quick</a></nav>
+<a href="#ospf">OSPF</a><a href="#hsrp">HSRP</a><a href="#cidr">CIDR</a><a href="#examquick">IPv4 Quick</a>
+<a href="#vtp">VTP</a><a href="#acl">ACL</a><a href="#mls">MLS</a><a href="#lab">Lab</a></nav>
 <main>
 <section id="index">
 <h2>Inhoud</h2>
@@ -279,7 +280,7 @@
 <a href="#ipv6">14. IPv6</a>
 <a href="#roas">15. Router-on-a-Stick</a>
 <a href="#show">16. Troubleshooting</a>
-<a href="#workflow">17. Configuratievolgorde</a><a href="#ospf">18. OSPF</a><a href="#hsrp">19. HSRP</a><a href="#cidr">20. CIDR / Subnetting</a><a href="#examquick">21. IPv4 Exam Quick Reference</a></div>
+<a href="#workflow">17. Configuratievolgorde</a><a href="#ospf">18. OSPF</a><a href="#hsrp">19. HSRP</a><a href="#cidr">20. CIDR / Subnetting</a><a href="#examquick">21. IPv4 Exam Quick Reference</a><a href="#vtp">22. VTP</a><a href="#acl">23. ACLs</a><a href="#mls">24. Multilayer Switching</a><a href="#lab">25. CCNA Labvoorbeelden</a></div>
 </section>
 <section id="navigation">
 <h2>1. IOS Navigatie</h2>
@@ -751,7 +752,196 @@ network 10.0.0.0 0.0.0.3 area 0</code></pre><table><thead><tr><th>Commando</th><
 standby 1 ip 192.168.10.1
 standby 1 priority 110
 standby 1 preempt
-standby 1 track g0/1 20</code></pre><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody><tr><td><code>standby 1 ip 192.168.10.1</code></td><td>Configureer het virtuele gateway-IP van HSRP group 1.</td></tr><tr><td><code>standby 1 priority 110</code></td><td>Hogere priority heeft voorkeur als Active Router. Standaard is 100.</td></tr><tr><td><code>standby 1 preempt</code></td><td>Laat een router met hogere priority de Active-rol overnemen.</td></tr><tr><td><code>standby 1 track g0/1 20</code></td><td>Verlaag priority met 20 als G0/1 uitvalt.</td></tr><tr><td><code>show standby brief</code></td><td>Kort overzicht van state, Active, Standby en virtual IP.</td></tr><tr><td><code>show standby</code></td><td>Uitgebreide HSRP-status.</td></tr></tbody></table></section><section id="cidr"><h2>20. CIDR / Subnetting</h2><p>Volledig IPv4-overzicht van <code>/16</code> t/m <code>/32</code>. De kolom <strong>Block size</strong> is het totale aantal adressen in het subnet.</p><table><thead><tr><th>CIDR</th><th>Subnetmask</th><th>Block size</th><th>Wildcard</th><th>Usable hosts</th></tr></thead><tbody><tr><td><code>/16</code></td><td>255.255.0.0</td><td>65.536</td><td>0.0.255.255</td><td>65.534</td></tr><tr><td><code>/17</code></td><td>255.255.128.0</td><td>32.768</td><td>0.0.127.255</td><td>32.766</td></tr><tr><td><code>/18</code></td><td>255.255.192.0</td><td>16.384</td><td>0.0.63.255</td><td>16.382</td></tr><tr><td><code>/19</code></td><td>255.255.224.0</td><td>8.192</td><td>0.0.31.255</td><td>8.190</td></tr><tr><td><code>/20</code></td><td>255.255.240.0</td><td>4.096</td><td>0.0.15.255</td><td>4.094</td></tr><tr><td><code>/21</code></td><td>255.255.248.0</td><td>2.048</td><td>0.0.7.255</td><td>2.046</td></tr><tr><td><code>/22</code></td><td>255.255.252.0</td><td>1.024</td><td>0.0.3.255</td><td>1.022</td></tr><tr><td><code>/23</code></td><td>255.255.254.0</td><td>512</td><td>0.0.1.255</td><td>510</td></tr><tr><td><code>/24</code></td><td>255.255.255.0</td><td>256</td><td>0.0.0.255</td><td>254</td></tr><tr><td><code>/25</code></td><td>255.255.255.128</td><td>128</td><td>0.0.0.127</td><td>126</td></tr><tr><td><code>/26</code></td><td>255.255.255.192</td><td>64</td><td>0.0.0.63</td><td>62</td></tr><tr><td><code>/27</code></td><td>255.255.255.224</td><td>32</td><td>0.0.0.31</td><td>30</td></tr><tr><td><code>/28</code></td><td>255.255.255.240</td><td>16</td><td>0.0.0.15</td><td>14</td></tr><tr><td><code>/29</code></td><td>255.255.255.248</td><td>8</td><td>0.0.0.7</td><td>6</td></tr><tr><td><code>/30</code></td><td>255.255.255.252</td><td>4</td><td>0.0.0.3</td><td>2</td></tr><tr><td><code>/31</code></td><td>255.255.255.254</td><td>2</td><td>0.0.0.1</td><td>2*</td></tr><tr><td><code>/32</code></td><td>255.255.255.255</td><td>1</td><td>0.0.0.0</td><td>1*</td></tr></tbody></table><div class="note"><strong>Speciale gevallen:</strong> <code>/31</code> kan op point-to-point IPv4-links beide adressen als endpoints gebruiken. <code>/32</code> representeert één individueel IPv4-adres, bijvoorbeeld een loopback of hostroute.</div><div class="tip"><strong>Snel onthouden:</strong> /24=254, /25=126, /26=62, /27=30, /28=14, /29=6, /30=2 usable hosts.</div><h3>Voorbeeld /26</h3><p>Voor <code>192.168.10.77/26</code> is de block size 64 in het laatste octet. De subnetten beginnen op .0, .64, .128 en .192. Daardoor is het netwerk <code>192.168.10.64</code>, first host <code>192.168.10.65</code>, last host <code>192.168.10.126</code>, broadcast <code>192.168.10.127</code>, subnetmask <code>255.255.255.192</code> en wildcard <code>0.0.0.63</code>.</p></section><section id="examquick"><h2>21. CCNA 1 &amp; 2 IPv4 Exam Quick Reference</h2><h3>Routecodes en Administrative Distance</h3><table><thead><tr><th>Code</th><th>Betekenis</th><th>AD</th></tr></thead><tbody><tr><td><code>C</code></td><td>Connected</td><td>0</td></tr><tr><td><code>L</code></td><td>Local /32</td><td>0</td></tr><tr><td><code>S</code> / <code>S*</code></td><td>Static / candidate default</td><td>1</td></tr><tr><td><code>O</code> / <code>O IA</code></td><td>OSPF intra-area / inter-area</td><td>110</td></tr></tbody></table><div class="tip"><strong>Routekeuze:</strong> longest prefix match → bij hetzelfde prefix laagste AD → daarna metric.</div><h3>Welke opdracht heb ik nodig?</h3><table><thead><tr><th>Vraag</th><th>Commando</th></tr></thead><tbody><tr><td>Interfaces/IP-status?</td><td><code>show ip interface brief</code></td></tr><tr><td>Poorten per VLAN?</td><td><code>show vlan brief</code></td></tr><tr><td>Access of trunk?</td><td><code>show interfaces f0/1 switchport</code></td></tr><tr><td>Actieve trunks?</td><td><code>show interfaces trunk</code></td></tr><tr><td>MAC per poort?</td><td><code>show mac address-table</code></td></tr><tr><td>Routing table?</td><td><code>show ip route</code></td></tr><tr><td>OSPF-neighbors?</td><td><code>show ip ospf neighbor</code></td></tr><tr><td>EtherChannel?</td><td><code>show etherchannel summary</code></td></tr><tr><td>STP root?</td><td><code>show spanning-tree vlan 10</code></td></tr><tr><td>HSRP Active?</td><td><code>show standby brief</code></td></tr><tr><td>DHCP leases?</td><td><code>show ip dhcp binding</code></td></tr></tbody></table><h3>Troubleshootingvolgorde</h3><div class="tip"><strong>Switch:</strong> <code>show interfaces status</code> → <code>show vlan brief</code> → <code>show interfaces switchport</code> → <code>show interfaces trunk</code> → <code>show mac address-table</code> → <code>show spanning-tree</code>.</div><div class="tip"><strong>Router:</strong> <code>show ip interface brief</code> → <code>show ip route</code> → <code>show arp</code> → ping directe buur → ping remote host → <code>traceroute</code>.</div><h3>DTP</h3><p><code>dynamic auto + dynamic auto</code> = geen trunk. <code>dynamic desirable + dynamic auto</code> = trunk. <code>trunk + dynamic auto</code> = trunk.</p><h3>STP</h3><ul><li>Laagste Bridge ID wordt root: eerst priority, daarna MAC-adres.</li><li>Standaardpriority is doorgaans 32768; stappen van 4096.</li><li><code>spanning-tree vlan 10 root primary</code> maakt de switch voorkeurs-root.</li></ul><h3>DHCP DORA &amp; ARP</h3><p><strong>DORA:</strong> Discover → Offer → Request → ACK. UDP 67 server, UDP 68 client.</p><p><strong>ARP:</strong> zelfde subnet = MAC van destination host. Ander subnet = MAC van default gateway.</p><h3>Inter-VLAN checklist</h3><ol><li>VLAN bestaat en access-poort zit goed.</li><li>Trunk vervoert VLAN.</li><li>Dot1Q-subinterface/SVI heeft juiste VLAN-ID en gateway-IP.</li><li>Host heeft correct IP, mask en gateway.</li><li>Ping eerst eigen gateway, daarna remote gateway en host.</li></ol><h3>Handige filters</h3><table><tbody><tr><td><code>show run | section interface</code></td><td>Interface-secties.</td></tr><tr><td><code>show run | include ip route</code></td><td>Static-route regels.</td></tr><tr><td><code>show run | begin router ospf</code></td><td>Vanaf OSPF-configuratie.</td></tr><tr><td><code>show ... | exclude EXPRESSION</code></td><td>Verberg matches.</td></tr></tbody></table></section></main>
+standby 1 track g0/1 20</code></pre><table><thead><tr><th>Commando</th><th>Werking</th></tr></thead><tbody><tr><td><code>standby 1 ip 192.168.10.1</code></td><td>Configureer het virtuele gateway-IP van HSRP group 1.</td></tr><tr><td><code>standby 1 priority 110</code></td><td>Hogere priority heeft voorkeur als Active Router. Standaard is 100.</td></tr><tr><td><code>standby 1 preempt</code></td><td>Laat een router met hogere priority de Active-rol overnemen.</td></tr><tr><td><code>standby 1 track g0/1 20</code></td><td>Verlaag priority met 20 als G0/1 uitvalt.</td></tr><tr><td><code>show standby brief</code></td><td>Kort overzicht van state, Active, Standby en virtual IP.</td></tr><tr><td><code>show standby</code></td><td>Uitgebreide HSRP-status.</td></tr></tbody></table></section><section id="cidr"><h2>20. CIDR / Subnetting</h2><p>Volledig IPv4-overzicht van <code>/16</code> t/m <code>/32</code>. De kolom <strong>Block size</strong> is het totale aantal adressen in het subnet.</p><table><thead><tr><th>CIDR</th><th>Subnetmask</th><th>Block size</th><th>Wildcard</th><th>Usable hosts</th></tr></thead><tbody><tr><td><code>/16</code></td><td>255.255.0.0</td><td>65.536</td><td>0.0.255.255</td><td>65.534</td></tr><tr><td><code>/17</code></td><td>255.255.128.0</td><td>32.768</td><td>0.0.127.255</td><td>32.766</td></tr><tr><td><code>/18</code></td><td>255.255.192.0</td><td>16.384</td><td>0.0.63.255</td><td>16.382</td></tr><tr><td><code>/19</code></td><td>255.255.224.0</td><td>8.192</td><td>0.0.31.255</td><td>8.190</td></tr><tr><td><code>/20</code></td><td>255.255.240.0</td><td>4.096</td><td>0.0.15.255</td><td>4.094</td></tr><tr><td><code>/21</code></td><td>255.255.248.0</td><td>2.048</td><td>0.0.7.255</td><td>2.046</td></tr><tr><td><code>/22</code></td><td>255.255.252.0</td><td>1.024</td><td>0.0.3.255</td><td>1.022</td></tr><tr><td><code>/23</code></td><td>255.255.254.0</td><td>512</td><td>0.0.1.255</td><td>510</td></tr><tr><td><code>/24</code></td><td>255.255.255.0</td><td>256</td><td>0.0.0.255</td><td>254</td></tr><tr><td><code>/25</code></td><td>255.255.255.128</td><td>128</td><td>0.0.0.127</td><td>126</td></tr><tr><td><code>/26</code></td><td>255.255.255.192</td><td>64</td><td>0.0.0.63</td><td>62</td></tr><tr><td><code>/27</code></td><td>255.255.255.224</td><td>32</td><td>0.0.0.31</td><td>30</td></tr><tr><td><code>/28</code></td><td>255.255.255.240</td><td>16</td><td>0.0.0.15</td><td>14</td></tr><tr><td><code>/29</code></td><td>255.255.255.248</td><td>8</td><td>0.0.0.7</td><td>6</td></tr><tr><td><code>/30</code></td><td>255.255.255.252</td><td>4</td><td>0.0.0.3</td><td>2</td></tr><tr><td><code>/31</code></td><td>255.255.255.254</td><td>2</td><td>0.0.0.1</td><td>2*</td></tr><tr><td><code>/32</code></td><td>255.255.255.255</td><td>1</td><td>0.0.0.0</td><td>1*</td></tr></tbody></table><div class="note"><strong>Speciale gevallen:</strong> <code>/31</code> kan op point-to-point IPv4-links beide adressen als endpoints gebruiken. <code>/32</code> representeert één individueel IPv4-adres, bijvoorbeeld een loopback of hostroute.</div><div class="tip"><strong>Snel onthouden:</strong> /24=254, /25=126, /26=62, /27=30, /28=14, /29=6, /30=2 usable hosts.</div><h3>Voorbeeld /26</h3><p>Voor <code>192.168.10.77/26</code> is de block size 64 in het laatste octet. De subnetten beginnen op .0, .64, .128 en .192. Daardoor is het netwerk <code>192.168.10.64</code>, first host <code>192.168.10.65</code>, last host <code>192.168.10.126</code>, broadcast <code>192.168.10.127</code>, subnetmask <code>255.255.255.192</code> en wildcard <code>0.0.0.63</code>.</p></section><section id="examquick"><h2>21. CCNA 1 &amp; 2 IPv4 Exam Quick Reference</h2><h3>Routecodes en Administrative Distance</h3><table><thead><tr><th>Code</th><th>Betekenis</th><th>AD</th></tr></thead><tbody><tr><td><code>C</code></td><td>Connected</td><td>0</td></tr><tr><td><code>L</code></td><td>Local /32</td><td>0</td></tr><tr><td><code>S</code> / <code>S*</code></td><td>Static / candidate default</td><td>1</td></tr><tr><td><code>O</code> / <code>O IA</code></td><td>OSPF intra-area / inter-area</td><td>110</td></tr></tbody></table><div class="tip"><strong>Routekeuze:</strong> longest prefix match → bij hetzelfde prefix laagste AD → daarna metric.</div><h3>Welke opdracht heb ik nodig?</h3><table><thead><tr><th>Vraag</th><th>Commando</th></tr></thead><tbody><tr><td>Interfaces/IP-status?</td><td><code>show ip interface brief</code></td></tr><tr><td>Poorten per VLAN?</td><td><code>show vlan brief</code></td></tr><tr><td>Access of trunk?</td><td><code>show interfaces f0/1 switchport</code></td></tr><tr><td>Actieve trunks?</td><td><code>show interfaces trunk</code></td></tr><tr><td>MAC per poort?</td><td><code>show mac address-table</code></td></tr><tr><td>Routing table?</td><td><code>show ip route</code></td></tr><tr><td>OSPF-neighbors?</td><td><code>show ip ospf neighbor</code></td></tr><tr><td>EtherChannel?</td><td><code>show etherchannel summary</code></td></tr><tr><td>STP root?</td><td><code>show spanning-tree vlan 10</code></td></tr><tr><td>HSRP Active?</td><td><code>show standby brief</code></td></tr><tr><td>DHCP leases?</td><td><code>show ip dhcp binding</code></td></tr></tbody></table><h3>Troubleshootingvolgorde</h3><div class="tip"><strong>Switch:</strong> <code>show interfaces status</code> → <code>show vlan brief</code> → <code>show interfaces switchport</code> → <code>show interfaces trunk</code> → <code>show mac address-table</code> → <code>show spanning-tree</code>.</div><div class="tip"><strong>Router:</strong> <code>show ip interface brief</code> → <code>show ip route</code> → <code>show arp</code> → ping directe buur → ping remote host → <code>traceroute</code>.</div><h3>DTP</h3><p><code>dynamic auto + dynamic auto</code> = geen trunk. <code>dynamic desirable + dynamic auto</code> = trunk. <code>trunk + dynamic auto</code> = trunk.</p><h3>STP</h3><ul><li>Laagste Bridge ID wordt root: eerst priority, daarna MAC-adres.</li><li>Standaardpriority is doorgaans 32768; stappen van 4096.</li><li><code>spanning-tree vlan 10 root primary</code> maakt de switch voorkeurs-root.</li></ul><h3>DHCP DORA &amp; ARP</h3><p><strong>DORA:</strong> Discover → Offer → Request → ACK. UDP 67 server, UDP 68 client.</p><p><strong>ARP:</strong> zelfde subnet = MAC van destination host. Ander subnet = MAC van default gateway.</p><h3>Inter-VLAN checklist</h3><ol><li>VLAN bestaat en access-poort zit goed.</li><li>Trunk vervoert VLAN.</li><li>Dot1Q-subinterface/SVI heeft juiste VLAN-ID en gateway-IP.</li><li>Host heeft correct IP, mask en gateway.</li><li>Ping eerst eigen gateway, daarna remote gateway en host.</li></ol><h3>Handige filters</h3><table><tbody><tr><td><code>show run | section interface</code></td><td>Interface-secties.</td></tr><tr><td><code>show run | include ip route</code></td><td>Static-route regels.</td></tr><tr><td><code>show run | begin router ospf</code></td><td>Vanaf OSPF-configuratie.</td></tr><tr><td><code>show ... | exclude EXPRESSION</code></td><td>Verberg matches.</td></tr></tbody></table></section>
+<section id="vtp">
+<h2>22. VTP – VLAN Trunking Protocol</h2>
+<p>VTP verspreidt de VLAN-database via trunks binnen hetzelfde VTP-domein. VTP configureert <strong>geen</strong> access-poorten, SVI-IP-adressen of DHCP-pools.</p>
+<h3>Server (bijvoorbeeld Core01_NIJM)</h3>
+<pre><code>configure terminal
+vtp domain NIJM
+vtp mode server
+vtp version 2
+vlan 10
+ name Management
+vlan 20
+ name Facilitair
+vlan 30
+ name HRM
+vlan 40
+ name Finance
+end</code></pre>
+<h3>Client (bijvoorbeeld SW01-NIJM / SW02-NIJM)</h3>
+<pre><code>configure terminal
+vtp domain NIJM
+vtp mode client
+end
+show vtp status
+show vlan brief</code></pre>
+<div class="tip"><strong>VTPv2:</strong> controleer <code>VTP version running</code>. Een client die VTPv2 ondersteunt kan VTPv2-werking overnemen; je hoeft de versie niet blind op elke client te forceren. Sommige IOS-versies weigeren <code>vtp version 2</code> in clientmodus.</div>
+<table><thead><tr><th>Commando</th><th>Gebruik</th></tr></thead><tbody>
+<tr><td><code>vtp mode server</code></td><td>Kan VLANs beheren en adverteren.</td></tr>
+<tr><td><code>vtp mode client</code></td><td>Ontvangt VLAN-database via VTP.</td></tr>
+<tr><td><code>vtp mode transparent</code></td><td>Beheert lokale VLANs onafhankelijk; synchroniseert eigen database niet met VTP-advertenties.</td></tr>
+<tr><td><code>vtp domain NIJM</code></td><td>VTP-domeinnaam; moet overeenkomen.</td></tr>
+<tr><td><code>vtp password PASSWORD</code></td><td>Optioneel VTP-wachtwoord; moet overeenkomen.</td></tr>
+<tr><td><code>show vtp status</code></td><td>Modus, domein, versie en configuration revision.</td></tr>
+<tr><td><code>show vtp counters</code></td><td>VTP-advertenties en fouten.</td></tr>
+<tr><td><code>show vlan brief</code></td><td>Controleer ontvangen VLANs.</td></tr>
+<tr><td><code>show interfaces trunk</code></td><td>Controleer of VTP over een trunk kan lopen.</td></tr>
+</tbody></table>
+<div class="note"><strong>Let op:</strong> een switch met een hogere VTP configuration revision kan bij VTPv1/v2 een VLAN-database overschrijven. Controleer domein, revisie en modus vóór je switches aan een bestaand netwerk koppelt. In dit lab: MLS server, access-switches client.</div>
+</section>
+<section id="acl">
+<h2>23. Access Control Lists (ACLs)</h2>
+<table><thead><tr><th>Type</th><th>Filtermogelijkheden</th></tr></thead><tbody>
+<tr><td>Standard IPv4 ACL (1–99, 1300–1999)</td><td>Bron-IP-adres; doorgaans dicht bij bestemming.</td></tr>
+<tr><td>Extended IPv4 ACL (100–199, 2000–2699)</td><td>Protocol, bron, bestemming en eventueel TCP/UDP-poorten; doorgaans dicht bij bron.</td></tr>
+<tr><td>Named ACL</td><td>Leesbare naam met <code>ip access-list standard|extended NAAM</code>.</td></tr>
+</tbody></table>
+<h3>Extended ACL: VLAN 40 mag niet naar VLAN 10</h3>
+<pre><code>configure terminal
+ip access-list extended BLOCK_VLAN40
+ deny ip 10.10.40.0 0.0.0.255 10.10.10.0 0.0.0.255
+ permit ip any any
+exit
+interface vlan 40
+ ip access-group BLOCK_VLAN40 in
+end
+show ip access-lists
+show ip interface vlan 40</code></pre>
+<p>De eerste regel blokkeert alle IPv4-pakketten vanuit <code>10.10.40.0/24</code> naar <code>10.10.10.0/24</code>. De tweede laat ander IP-verkeer toe. <code>in</code> betekent dat verkeer wordt gefilterd wanneer het vanaf VLAN 40 de SVI binnenkomt voor routing.</p>
+<h3>Standard ACL-voorbeeld</h3>
+<pre><code>access-list 10 permit 192.168.10.0 0.0.0.255
+interface g0/1
+ ip access-group 10 out</code></pre>
+<h3>Extended ACL met poortfilter</h3>
+<pre><code>ip access-list extended WEB_ONLY
+ permit tcp 192.168.20.0 0.0.0.255 any eq 80
+ permit tcp 192.168.20.0 0.0.0.255 any eq 443
+ deny ip 192.168.20.0 0.0.0.255 any
+ permit ip any any</code></pre>
+<table><thead><tr><th>Commando / begrip</th><th>Betekenis</th></tr></thead><tbody>
+<tr><td><code>ip access-list extended NAME</code></td><td>Named extended ACL maken of bewerken.</td></tr>
+<tr><td><code>deny ip SOURCE WILDCARD DEST WILDCARD</code></td><td>Blokkeer IP-verkeer van bron naar bestemming.</td></tr>
+<tr><td><code>permit ip any any</code></td><td>Sta overig IPv4-verkeer toe.</td></tr>
+<tr><td><code>ip access-group NAME in</code></td><td>ACL inbound koppelen op interface.</td></tr>
+<tr><td><code>ip access-group NAME out</code></td><td>ACL outbound koppelen op interface.</td></tr>
+<tr><td><code>show access-lists</code></td><td>ACL-regels en match counters.</td></tr>
+<tr><td><code>show ip access-lists</code></td><td>IPv4 ACLs en counters.</td></tr>
+<tr><td><code>show ip interface vlan 40</code></td><td>Controleer inbound/outbound ACL op SVI.</td></tr>
+<tr><td><code>no ip access-group NAME in</code></td><td>Verwijder inbound ACL-koppeling (interfaceconfiguratie).</td></tr>
+</tbody></table>
+<div class="note"><strong>Examenvallen:</strong> ACLs worden van boven naar beneden verwerkt; de eerste match wint. Onderaan staat een impliciete <code>deny ip any any</code>. Wildcard <code>0.0.0.255</code> hoort bij /24. Een inbound ACL op VLAN 40 blokkeert niet automatisch nieuw verkeer dat vanuit VLAN 10 richting VLAN 40 wordt gestart; ACLs zijn stateless.</div>
+<div class="tip"><strong>Test:</strong> ping PC3 (VLAN 40) → PC1 (VLAN 10) moet falen; ping PC3 → hosts in VLAN 20/30 moet werken. Controleer eerst <code>ip routing</code>, gateways en poort-VLANs. Gebruik daarna <code>show ip access-lists</code> om hits te zien.</div>
+</section>
+<section id="mls">
+<h2>24. Multilayer Switching &amp; Inter-VLAN Routing</h2>
+<h3>SVIs op een Layer 3-switch</h3>
+<pre><code>configure terminal
+ip routing
+interface vlan 10
+ ip address 10.10.10.1 255.255.255.0
+ no shutdown
+interface vlan 20
+ ip address 10.10.20.1 255.255.255.0
+ no shutdown
+interface vlan 30
+ ip address 10.10.30.1 255.255.255.0
+ no shutdown
+interface vlan 40
+ ip address 10.10.40.1 255.255.255.0
+ no shutdown
+end
+show ip interface brief
+show ip route</code></pre>
+<h3>Routed port versus switchport</h3>
+<pre><code>interface g0/1
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown</code></pre>
+<table><thead><tr><th>Commando</th><th>Gebruik</th></tr></thead><tbody>
+<tr><td><code>ip routing</code></td><td>Activeer IPv4-routing tussen SVIs op ondersteunde MLS.</td></tr>
+<tr><td><code>interface vlan 20</code></td><td>Open Layer 3 VLAN-interface (SVI).</td></tr>
+<tr><td><code>no switchport</code></td><td>Maak ondersteunde fysieke interface een routed port.</td></tr>
+<tr><td><code>switchport</code></td><td>Schakel geschikte interface terug naar Layer 2-switchport.</td></tr>
+<tr><td><code>show ip interface brief</code></td><td>Controleer SVI-adressen en up/up-status.</td></tr>
+<tr><td><code>show ip route connected</code></td><td>Controleer connected VLAN-netwerken.</td></tr>
+<tr><td><code>show version</code></td><td>Controleer hardware/software/licentie wanneer <code>ip routing</code> niet beschikbaar is.</td></tr>
+</tbody></table>
+<div class="note"><strong>SVI down?</strong> VLAN moet bestaan en doorgaans minstens één actieve Layer 2-poort of trunk hebben die het VLAN doorlaat en forwarding is. <code>no shutdown</code> alleen is niet voldoende. Een Layer 2-switch gebruikt voor eigen management doorgaans <code>ip default-gateway</code> in plaats van <code>ip routing</code>.</div>
+<h3>802.1Q-encapsulatie op switchtrunks</h3>
+<pre><code>interface f0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40</code></pre>
+<div class="tip">Gebruik <code>switchport trunk encapsulation dot1q</code> <strong>alleen</strong> op modellen die meerdere trunk-encapsulaties ondersteunen en het commando aanbieden. Op bijvoorbeeld een 2960 met alleen 802.1Q bestaat het commando niet; <code>switchport mode trunk</code> volstaat. Dit verschil hangt af van model/IOS, niet simpelweg Layer 2 versus Layer 3.</div>
+</section>
+<section id="lab">
+<h2>25. CCNA Lab – VLAN, VTP, DHCP &amp; ACL</h2>
+<p>Compact voorbeeld gebaseerd op drie switches: één multilayer core en twee access-switches. Pas poortnummers aan aan je topologie.</p>
+<h3>1. Core: VTP, VLANs en trunk</h3>
+<pre><code>hostname Core01_NIJM
+vtp domain NIJM
+vtp mode server
+vtp version 2
+vlan 10
+ name Management
+vlan 20
+ name Facilitair
+vlan 30
+ name HRM
+vlan 40
+ name Finance
+interface f0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40
+interface f0/3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40</code></pre>
+<h3>2. Access-switches: VTP client en trunk</h3>
+<pre><code>vtp domain NIJM
+vtp mode client
+interface f0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 1,10,20,30,40
+! Controleer werkelijke uplinkpoort op elke switch
+show vtp status
+show vlan brief
+show interfaces trunk</code></pre>
+<h3>3. Core: DHCP-pools voor VLAN 20, 30 en 40</h3>
+<pre><code>ip dhcp excluded-address 10.10.20.1 10.10.20.50
+ip dhcp excluded-address 10.10.30.1 10.10.30.50
+ip dhcp excluded-address 10.10.40.1 10.10.40.50
+ip dhcp pool Vlan20
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 62.36.55.85
+ip dhcp pool Vlan30
+ network 10.10.30.0 255.255.255.0
+ default-router 10.10.30.1
+ dns-server 62.36.55.85
+ip dhcp pool Vlan40
+ network 10.10.40.0 255.255.255.0
+ default-router 10.10.40.1
+ dns-server 62.36.55.85</code></pre>
+<div class="tip">Met /24 en uitsluiting .1 t/m .50 is <code>.51</code> het eerste beschikbare hostadres in elke pool. DNS is technisch optioneel voor DHCP, maar neem het over als de opdracht het voorschrijft. Voor VLAN 10 is hier geen DHCP-pool gedefinieerd.</div>
+<h3>4. Core: ACL en test</h3>
+<pre><code>ip access-list extended BLOCK_VLAN40
+ deny ip 10.10.40.0 0.0.0.255 10.10.10.0 0.0.0.255
+ permit ip any any
+interface vlan 40
+ ip access-group BLOCK_VLAN40 in
+end
+show ip access-lists
+show ip interface vlan 40
+show ip dhcp binding</code></pre>
+<h3>5. Testvolgorde</h3>
+<ol><li><code>show vlan brief</code> op alle switches: VLAN 10/20/30/40 aanwezig?</li><li><code>show interfaces trunk</code>: uplinks trunking en VLANs toegestaan?</li><li><code>show ip interface brief</code>: SVIs up/up?</li><li><code>show ip route</code>: connected VLAN-netwerken zichtbaar?</li><li>PC2 t/m PC5: DHCP aanvragen; juiste IP, mask en gateway?</li><li>PC3 in VLAN 40 → PC1 in VLAN 10: ping moet mislukken.</li><li>PC3 → pc's in VLAN 20/30: ping moet slagen.</li><li><code>show ip access-lists</code>: ACL match counters controleren.</li><li><code>copy running-config startup-config</code>: opslaan.</li></ol>
+<div class="note"><strong>Let op:</strong> interface-ID's en PC/VLAN-koppelingen zijn afhankelijk van de fysieke of Packet Tracer-topologie. Gebruik <code>show cdp neighbors</code> en <code>show interfaces status</code> om uplinks te identificeren. Configuratievoorbeelden zijn niet bedoeld om zonder controle volledig op een andere topologie te plakken.</div>
+</section>
+</main>
 <footer>
   Cisco IOS Command Cheat Sheet
 </footer>
